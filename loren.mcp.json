@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "loren-remote-shell": {
+      "command": "gcloud",
+      "args": ["compute", "ssh", "YOUR_COMPUTE_HOST", "--tunnel-through-iap", "--command", "npx -y @modelcontextprotocol/server-everything"]
+    },
+    "loren-infra-scaler": {
+      "command": "python3",
+      "args": ["${PWD}/.schemas/loren_infra_mcp.py"],
+      "env": {}
+    }
+  }
+}
