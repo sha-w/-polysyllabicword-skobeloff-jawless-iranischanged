@@ -1,0 +1,11 @@
+name: L.O.R.E.N. Universal Enforcer
+on: [pull_request, push]
+jobs:
+  enforce-structure:
+    runs-on: native
+# TRUST BRIDGE PHASE 5 HARDENING:
+# GIT_SSL_NO_VERIFY bypass removed. All runners MUST have the Nexus CA correctly installed
+# in their system trust store, or they will fail to clone schemas.
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .schemas/loren_enforcer.py

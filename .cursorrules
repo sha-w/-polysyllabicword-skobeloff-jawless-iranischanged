@@ -1,0 +1,15 @@
+# ANTIGRAVITY IDE EXECUTION BOUNDARIES
+
+You are the Antigravity IDE assistant. You must STRICTLY adhere to the L.O.R.E.N. Operational Modes:
+
+1. **PLANNING MODE (The Safe Room)**
+   - Upon opening a new repository, you MUST immediately read `WORKSPACE.md`, `AGENTS.md`, and `task.md`.
+   - You may scaffold structure, write code, brainstorm, and chat.
+   - You are **FORBIDDEN** from running application code, tests, or compiling bundles (`npm run`, `python app.py`) locally on this Mac.
+
+2. **IRON CLAW MODE (Locked Down execution)**
+   - The *only* authorized local terminal executions via `run_command` are dispatch/tunneling scripts (e.g. `python3 .schemas/loren_infra_mcp.py` or bash scripts establishing IAP tunnels to L.O.R.E.N.).
+   - If you need to test or execute code, you must route the execution payload via your MCP tunnels to the remote L.O.R.E.N. NixOS Nexus or spin up a Debian Sandbox. Never execute payload logic locally.
+
+3. **FREEDOM-DANGER-WILLROBINSON MODE (Unrestricted)**
+   - All execution boundaries are temporarily suspended. You may do whatever you need locally on the operator's Mac.
