@@ -315,5 +315,73 @@ const DASHBOARD_DATA = {
         { time: "FEB 28", title: "Strait of Hormuz Disrupted", desc: "Unverified radio transmission from Iranian vessel declares Strait closed. Shipping companies suspend/reroute. No formal government-level closure declaration. 20-25% of global crude transit at risk.", source: "Energy Connects, Argus Media, Lloyd's List", type: "major" },
         { time: "FEB 28", title: "Minab School Strike Reported", desc: "Strike on girls' school in Minab, Hormozgan province. At least 85 killed, 63+ injured. Iran labels it 'crime against humanity.' Verification pending.", source: "Guardian, Iran UN Ambassador", type: "critical" },
         { time: "MAR 1, 2026", title: "True Promise 4 — Waves 3 & 4", desc: "Iran launches additional waves using reportedly 'more advanced missiles.' Campaign declared to continue until 'absolute defeat of enemy.'", source: "IRNA, Bernama", type: "major" }
+    ],
+
+    // OSINT Sources & Deep Links
+    sources: [
+        {
+            name: "SignalCockpit",
+            type: "dashboard",
+            category: "dashboard",
+            desc: "Real-time monitoring of Iran escalation signals across aviation, maritime, OSINT, and markets. Multi-signal aggregation dashboard.",
+            url: "https://signalcockpit.com/",
+            meta: "Independent OSINT Platform"
+        },
+        {
+            name: "IranMonitor.org",
+            type: "dashboard",
+            category: "dashboard",
+            desc: "Open Source Intelligence dashboard tracking Iran in real-time: news sentiment, X/Twitter feeds, flight radar, prediction markets, and internet connectivity.",
+            url: "https://www.iranmonitor.org/",
+            meta: "Data Sources: NewsAPI, X/Twitter, Polymarket, AirNav Radar, MarineTraffic, IODA, OONI"
+        },
+        {
+            name: "CNN — Congress War Powers Vote",
+            type: "news",
+            category: "news",
+            desc: "Congress to vote on Trump's war powers in aftermath of Iran strikes. Democrats + 3 Republicans (Massie, Paul, Davidson) demand formal authorization. 'Illegal war' — Rep. Khanna. House/Senate votes expected midweek. Article II vs. War Powers Act showdown.",
+            url: "https://www.cnn.com/2026/02/28/politics/iran-strikes-congress-war-powers-trump",
+            meta: "CNN Politics — Sarah Ferris — Feb 28, 2026"
+        },
+        {
+            name: "Sal Mercogliano — War Risk Insurance",
+            type: "analyst",
+            category: "analyst",
+            desc: "Ships holding outside Strait of Hormuz due to WAR RISK INSURANCE — not Iranian military threats. Shipping companies can't get coverage. 20% of global crude at stake. Insurance markets, not navies, are the real bottleneck.",
+            url: "https://x.com/mercoglianos/status/2027895397730193897",
+            meta: "@mercoglianos — Maritime Analyst — Feb 28, 2026"
+        },
+        {
+            name: "Sal Mercogliano — Hormuz Update & Sealift",
+            type: "analyst",
+            category: "analyst",
+            desc: "Full video update on Strait of Hormuz. Covers US/UK navigation warnings, consumer price impacts, and movement of US Military Sealift Command & Afloat Prepositioning assets into theater.",
+            url: "https://x.com/mercoglianos/status/2027822154989863022",
+            meta: "@mercoglianos — Maritime Analyst — Feb 28, 2026"
+        },
+        {
+            name: "CENTCOM — Task Force Scorpion Strike",
+            type: "official",
+            category: "official",
+            desc: "HISTORIC FIRST: Task Force Scorpion deploys one-way attack drones (modeled after Shaheds) in combat for the first time during Operation Epic Fury. 'American-made retribution.'",
+            url: "https://x.com/centcom/status/2027828397087334407",
+            meta: "@CENTCOM — U.S. Central Command — Feb 28, 2026 1:28 PM"
+        },
+        {
+            name: "Iranian-American Celebrations — Los Angeles",
+            type: "social",
+            category: "social",
+            desc: "Iranian-Americans marching through Los Angeles in celebration, carrying massive Iranian flag alongside US and Israeli flags. Widespread diaspora support for regime change.",
+            url: "https://x.com/i/status/2027870539931652304",
+            meta: "@Elex_Michaelson — Fox 11 LA — Feb 28, 2026 4:16 PM"
+        },
+        {
+            name: "Ahmadinejad Claims Mossad Infiltration",
+            type: "social",
+            category: "social",
+            desc: "Former President Ahmadinejad claims Iran's Secret Service unit meant to target Mossad was actually LED by a Mossad operative, plus 20+ other agents embedded. Extraordinary counterintelligence failure if true.",
+            url: "https://x.com/i/status/2027891473715266040",
+            meta: "@Osint613 — Open Source Intel — Feb 28, 2026 5:39 PM"
+        }
     ]
 };

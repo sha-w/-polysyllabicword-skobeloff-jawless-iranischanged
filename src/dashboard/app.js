@@ -6,11 +6,13 @@
 document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initKPICounters();
+    initClock();
     renderHVTGrid();
     renderOOBContent('naval');
     renderRetaliationTable();
     renderGapsGrid();
     renderTimeline();
+    renderSources();
     initOOBTabs();
 });
 
@@ -201,6 +203,57 @@ function renderTimeline() {
             <div class="timeline-title">${event.title}</div>
             <div class="timeline-desc">${event.desc}</div>
             <div class="timeline-source">SOURCE: ${event.source}</div>
+        </div>
+    `).join('');
+}
+
+// ==================== LIVE CLOCK ====================
+
+function initClock() {
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function formatTime(date, timeZone) {
+        try {
+            const opts = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone };
+            return new Intl.DateTimeFormat('en-GB', opts).format(date);
+        } catch (e) {
+            // Fallback
+            return pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
+        }
+    }
+
+    function tick() {
+        const now = new Date();
+        const elLocal = document.getElementById('clock-local');
+        const elUtc = document.getElementById('clock-utc');
+        const elTehran = document.getElementById('clock-tehran');
+
+        if (elLocal) elLocal.textContent = formatTime(now, Intl.DateTimeFormat().resolvedOptions().timeZone);
+        if (elUtc) elUtc.textContent = formatTime(now, 'UTC');
+        if (elTehran) elTehran.textContent = formatTime(now, 'Asia/Tehran');
+    }
+
+    tick();
+    setInterval(tick, 1000);
+}
+
+// ==================== SOURCES GRID ====================
+
+function renderSources() {
+    const grid = document.getElementById('sources-grid');
+    if (!grid || !DASHBOARD_DATA.sources) return;
+
+    grid.innerHTML = DASHBOARD_DATA.sources.map((src, i) => `
+        <div class="source-card cat-${src.category}" style="animation: fadeInSection 0.4s ease-out ${i * 80}ms both">
+            <div class="source-card-header">
+                <span class="source-card-name">${src.name}</span>
+                <span class="source-card-type ${src.type}">${src.type.toUpperCase()}</span>
+            </div>
+            <div class="source-card-desc">${src.desc}</div>
+            <a href="${src.url}" target="_blank" rel="noopener noreferrer" class="source-card-link">
+                ↗ OPEN SOURCE
+            </a>
+            <div class="source-card-meta">${src.meta}</div>
         </div>
     `).join('');
 }

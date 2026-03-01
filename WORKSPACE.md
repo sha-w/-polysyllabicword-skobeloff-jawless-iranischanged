@@ -79,3 +79,14 @@ High-level geopolitical shifts suggest the conflict is being leveraged within a 
 * Campaign Trajectory: The coalition is positioned for a "weeks-long" air campaign. Current troop levels (approx. 30,000) remain insufficient for a 2003-style ground invasion, suggesting a reliance on internal popular revolution.
 * Diplomatic Obsolescence: The "14th June 2024 proposals" and the "Istanbul Plus" framework are considered overtaken by events. New Russian and American proposals suggest a potential UN Trusteeship or "external trusteeship" model as a terminal state for the conflict.
 "
+
+----
+DEEP LINKS. 
+https://x.com/mercoglianos/status/2027895397730193897?s=46&t=Qhs6Wg1ndcA_nYnk77ijbw
+https://signalcockpit.com/
+https://www.iranmonitor.org/
+https://x.com/i/status/2027870539931652304
+https://www.cnn.com/2026/02/28/politics/iran-strikes-congress-war-powers-trump
+https://x.com/mercoglianos/status/2027822154989863022?s=46&t=Qhs6Wg1ndcA_nYnk77ijbw
+https://x.com/i/status/2027891473715266040
+https://x.com/centcom/status/2027828397087334407?s=46&t=Qhs6Wg1ndcA_nYnk77ijbw
