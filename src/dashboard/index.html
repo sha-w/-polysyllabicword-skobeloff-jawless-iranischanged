@@ -50,6 +50,13 @@
                 </div>
                 <span class="status-text">SITUATION DEVELOPING</span>
             </div>
+            <!-- THEME SWITCHER -->
+            <div class="theme-switcher" id="theme-switcher">
+                <button class="theme-btn active" data-theme="night" title="Night Mode">🌙</button>
+                <button class="theme-btn" data-theme="dawn" title="Dawn Mode">🌅</button>
+                <button class="theme-btn" data-theme="day" title="Day Mode">☀️</button>
+                <button class="theme-btn" data-theme="sunset" title="Sunset Mode">🌇</button>
+            </div>
             <!-- LIVE CLOCK WIDGET -->
             <div class="clock-widget" id="clock-widget">
                 <div class="clock-row">
@@ -458,6 +465,17 @@
                 feeds</span>
         </div>
     </footer>
+
+    <!-- MODAL OVERLAY -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content" id="modal-content">
+            <div class="modal-header">
+                <span class="modal-title" id="modal-title"></span>
+                <button class="modal-close" id="modal-close">✕</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
 
     <!-- CLASSIFICATION BANNER BOTTOM -->
     <div class="classification-banner" id="classification-bottom">
