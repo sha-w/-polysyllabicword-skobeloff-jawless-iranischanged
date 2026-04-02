@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="night">
 
 <head>
     <meta charset="UTF-8">
@@ -12,6 +12,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -19,6 +20,16 @@
     <!-- CLASSIFICATION BANNER -->
     <div class="classification-banner" id="classification-top">
         UNCLASSIFIED // FOR ANALYTICAL EXERCISE ONLY
+    </div>
+
+    <!-- BREAKING NEWS TICKER (IranMonitor-inspired) -->
+    <div class="breaking-ticker" id="breaking-ticker">
+        <span class="ticker-label">⚡ BREAKING</span>
+        <div class="ticker-track">
+            <div class="ticker-content" id="ticker-content">
+                <!-- Injected by JS -->
+            </div>
+        </div>
     </div>
 
     <!-- HEADER -->
@@ -102,6 +113,10 @@
         <button class="nav-btn" data-section="sources" id="nav-sources">
             <span class="nav-icon">📡</span> Sources
         </button>
+        <div style="flex:1"></div>
+        <button class="refresh-intel-btn" id="btn-refresh-intel" title="Pull latest intelligence">
+            <span class="refresh-icon" id="refresh-icon">↻</span> REFRESH INTEL
+        </button>
     </nav>
 
     <!-- MAIN CONTENT -->
@@ -109,6 +124,44 @@
 
         <!-- ==================== OVERVIEW SECTION ==================== -->
         <section class="dashboard-section active" id="section-overview">
+
+            <!-- SITUATION SUMMARY (SignalCockpit "Summary This Hour" inspired + Skippy twist) -->
+            <div class="collapsible-panel" id="panel-sitrep">
+                <div class="collapsible-header" data-target="sitrep-body">
+                    <div class="collapsible-header-left">
+                        <span class="collapsible-icon">📋</span>
+                        <h2 class="collapsible-title">Situation Summary — Last 12 Hours</h2>
+                    </div>
+                    <div class="collapsible-header-right">
+                        <span class="updated-badge" id="sitrep-updated">Updated just now</span>
+                        <button class="collapse-toggle" aria-label="Toggle section">
+                            <span class="chevron">▾</span>
+                            <span class="collapse-label">Collapse</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="collapsible-body" id="sitrep-body">
+                    <ul class="sitrep-list">
+                        <li>U.S. and Israeli forces launched <strong>Operation Epic Fury</strong> and <strong>Operation
+                                Roar of the Lion</strong> simultaneously at 01:15 EST (09:15 Tehran). <strong>~900 U.S.
+                                strikes</strong> and <strong>~500 Israeli targets</strong> hit in first 12 hours — the
+                            largest coalition air campaign since 2003.</li>
+                        <li>Multiple Western sources converge: <strong>Supreme Leader Khamenei is reportedly
+                                dead</strong>. Compound described as "charred ruin" via satellite imagery. <strong>Zero
+                                visual proof-of-life from Iran.</strong> Four additional senior officials reported
+                            killed.</li>
+                        <li>Iran retaliated with <strong>Operation True Promise 4</strong>, launching ballistic missiles
+                            and drones at Israel and U.S. bases across 8 nations. <strong>1 Israeli killed, 121 injured.
+                                Zero U.S. combat casualties.</strong></li>
+                        <li>Strait of Hormuz <strong>de facto disrupted</strong> — shipping companies suspending or
+                            rerouting due to war risk insurance, not formal closure. <strong>20-25% of global crude oil
+                                transit at risk.</strong></li>
+                    </ul>
+                    <div class="sitrep-attribution">
+                        AI-powered summary generated from open sources; verify with primary reporting.
+                    </div>
+                </div>
+            </div>
 
             <!-- KPI ROW -->
             <div class="kpi-grid" id="kpi-grid">
@@ -197,152 +250,268 @@
                 </div>
             </div>
 
+            <!-- THREAT MATRIX (Skippy Original — neither site has this) -->
+            <div class="collapsible-panel" id="panel-threat-matrix">
+                <div class="collapsible-header" data-target="threat-matrix-body">
+                    <div class="collapsible-header-left">
+                        <span class="collapsible-icon">🔥</span>
+                        <h2 class="collapsible-title">Threat Domain Matrix</h2>
+                    </div>
+                    <div class="collapsible-header-right">
+                        <span class="updated-badge">Updated 2m ago</span>
+                        <button class="collapse-toggle" aria-label="Toggle section">
+                            <span class="chevron">▾</span>
+                            <span class="collapse-label">Collapse</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="collapsible-body" id="threat-matrix-body">
+                    <div class="threat-matrix-grid" id="threat-matrix-grid">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- THINGS TO WATCH (IranMonitor-inspired watchlist + Skippy PIR twist) -->
+            <div class="collapsible-panel" id="panel-watchlist">
+                <div class="collapsible-header" data-target="watchlist-body">
+                    <div class="collapsible-header-left">
+                        <span class="collapsible-icon">👁️</span>
+                        <h2 class="collapsible-title">Priority Intelligence Requirements — Things to Watch</h2>
+                    </div>
+                    <div class="collapsible-header-right">
+                        <span class="updated-badge">Updated 5m ago</span>
+                        <button class="collapse-toggle" aria-label="Toggle section">
+                            <span class="chevron">▾</span>
+                            <span class="collapse-label">Collapse</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="collapsible-body" id="watchlist-body">
+                    <div class="watchlist" id="watchlist">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+
             <!-- ACH + OPERATIONS SUMMARY ROW -->
             <div class="two-col-grid">
                 <!-- Khamenei ACH Panel -->
-                <div class="panel glass" id="panel-ach">
-                    <div class="panel-header">
-                        <h2 class="panel-title">🔎 Analysis of Competing Hypotheses — Khamenei Status</h2>
-                        <div class="confidence-badge moderate">MODERATE CONFIDENCE</div>
-                    </div>
-                    <div class="ach-grid">
-                        <div class="ach-column ach-dead">
-                            <h3 class="ach-title">Hypothesis A: DEAD</h3>
-                            <div class="ach-probability">
-                                <div class="prob-bar">
-                                    <div class="prob-fill" style="width: 65%"></div>
-                                </div>
-                                <span class="prob-value">~65%</span>
-                            </div>
-                            <ul class="ach-evidence">
-                                <li class="evidence-for">Trump direct statement via TruthSocial — "one of the most evil
-                                    people in History"</li>
-                                <li class="evidence-for">Netanyahu: "many signs he is no longer alive"</li>
-                                <li class="evidence-for">Israeli officials: body recovered from compound rubble</li>
-                                <li class="evidence-for">Fox News: Sr. U.S. DoD official concurs</li>
-                                <li class="evidence-for">CBS News: "presumed dead" — multiple Israeli sources</li>
-                                <li class="evidence-for">Satellite imagery: compound is "charred ruin"</li>
-                            </ul>
+                <div class="collapsible-panel" id="panel-ach">
+                    <div class="collapsible-header" data-target="ach-body">
+                        <div class="collapsible-header-left">
+                            <span class="collapsible-icon">🔎</span>
+                            <h2 class="collapsible-title">ACH — Khamenei Status</h2>
                         </div>
-                        <div class="ach-divider"></div>
-                        <div class="ach-column ach-alive">
-                            <h3 class="ach-title">Hypothesis B: ALIVE/HIDING</h3>
-                            <div class="ach-probability">
-                                <div class="prob-bar">
-                                    <div class="prob-fill" style="width: 35%"></div>
-                                </div>
-                                <span class="prob-value">~35%</span>
-                            </div>
-                            <ul class="ach-evidence">
-                                <li class="evidence-against">FM Aragchi: "alive as far as I know" — admits no visual
-                                    contact</li>
-                                <li class="evidence-against">Khamenei rep in India claims "good health" — no confirmed
-                                    direct contact</li>
-                                <li class="evidence-against">Reuters: Iranian official says moved to "secure location"
-                                    before strike</li>
-                                <li class="evidence-neutral">Comms disruption from C2 strikes could explain absence</li>
-                            </ul>
+                        <div class="collapsible-header-right">
+                            <div class="confidence-badge moderate">MODERATE CONFIDENCE</div>
+                            <button class="collapse-toggle" aria-label="Toggle section">
+                                <span class="chevron">▾</span>
+                                <span class="collapse-label">Collapse</span>
+                            </button>
                         </div>
                     </div>
-                    <div class="ach-verdict">
-                        <span class="verdict-label">SCALPEL ASSESSMENT:</span>
-                        <span class="verdict-text">"Probably charcoal — but show me the imagery. Multi-source Western
-                            convergence gives Hypothesis A the edge. Zero visual proof-of-life from Iran is
-                            damning."</span>
+                    <div class="collapsible-body" id="ach-body">
+                        <div class="ach-grid">
+                            <div class="ach-column ach-dead">
+                                <h3 class="ach-title">Hypothesis A: DEAD</h3>
+                                <div class="ach-probability">
+                                    <div class="prob-bar">
+                                        <div class="prob-fill" style="width: 65%"></div>
+                                    </div>
+                                    <span class="prob-value">~65%</span>
+                                </div>
+                                <ul class="ach-evidence">
+                                    <li class="evidence-for">Trump direct statement via TruthSocial — "one of the most
+                                        evil
+                                        people in History"</li>
+                                    <li class="evidence-for">Netanyahu: "many signs he is no longer alive"</li>
+                                    <li class="evidence-for">Israeli officials: body recovered from compound rubble</li>
+                                    <li class="evidence-for">Fox News: Sr. U.S. DoD official concurs</li>
+                                    <li class="evidence-for">CBS News: "presumed dead" — multiple Israeli sources</li>
+                                    <li class="evidence-for">Satellite imagery: compound is "charred ruin"</li>
+                                </ul>
+                            </div>
+                            <div class="ach-divider"></div>
+                            <div class="ach-column ach-alive">
+                                <h3 class="ach-title">Hypothesis B: ALIVE/HIDING</h3>
+                                <div class="ach-probability">
+                                    <div class="prob-bar">
+                                        <div class="prob-fill" style="width: 35%"></div>
+                                    </div>
+                                    <span class="prob-value">~35%</span>
+                                </div>
+                                <ul class="ach-evidence">
+                                    <li class="evidence-against">FM Aragchi: "alive as far as I know" — admits no visual
+                                        contact</li>
+                                    <li class="evidence-against">Khamenei rep in India claims "good health" — no
+                                        confirmed
+                                        direct contact</li>
+                                    <li class="evidence-against">Reuters: Iranian official says moved to "secure
+                                        location"
+                                        before strike</li>
+                                    <li class="evidence-neutral">Comms disruption from C2 strikes could explain absence
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="ach-verdict">
+                            <span class="verdict-label">SCALPEL ASSESSMENT:</span>
+                            <span class="verdict-text">"Probably charcoal — but show me the imagery. Multi-source
+                                Western
+                                convergence gives Hypothesis A the edge. Zero visual proof-of-life from Iran is
+                                damning."</span>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Operations Summary -->
-                <div class="panel glass" id="panel-ops-summary">
-                    <div class="panel-header">
-                        <h2 class="panel-title">⚔️ Operations Summary</h2>
-                    </div>
-                    <div class="ops-cards">
-                        <div class="ops-card epic-fury">
-                            <div class="ops-card-header">
-                                <span class="ops-flag">🇺🇸</span>
-                                <h3>OPERATION EPIC FURY</h3>
-                            </div>
-                            <div class="ops-card-body">
-                                <div class="ops-stat"><span class="ops-stat-label">Authority</span><span
-                                        class="ops-stat-value">CENTCOM</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">First Strike</span><span
-                                        class="ops-stat-value">01:15 EST</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Strikes (12hr)</span><span
-                                        class="ops-stat-value">~900</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Aircraft</span><span
-                                        class="ops-stat-value">120+ 5th/4th gen</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Personnel</span><span
-                                        class="ops-stat-value">~30,000</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">U.S. KIA</span><span
-                                        class="ops-stat-value highlight-green">0</span></div>
-                            </div>
+                <div class="collapsible-panel" id="panel-ops-summary">
+                    <div class="collapsible-header" data-target="ops-body">
+                        <div class="collapsible-header-left">
+                            <span class="collapsible-icon">⚔️</span>
+                            <h2 class="collapsible-title">Operations Summary</h2>
                         </div>
-                        <div class="ops-card roar-lion">
-                            <div class="ops-card-header">
-                                <span class="ops-flag">🇮🇱</span>
-                                <h3>OPERATION ROAR OF THE LION</h3>
-                            </div>
-                            <div class="ops-card-body">
-                                <div class="ops-stat"><span class="ops-stat-label">Authority</span><span
-                                        class="ops-stat-value">IDF</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Designation</span><span
-                                        class="ops-stat-value">Sha'agat HaAri</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Targets Hit</span><span
-                                        class="ops-stat-value">~500</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Fighter Jets</span><span
-                                        class="ops-stat-value">~200</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Scale</span><span
-                                        class="ops-stat-value">Largest IAF op ever</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Israel KIA</span><span
-                                        class="ops-stat-value highlight-amber">1 (retaliation)</span></div>
-                            </div>
-                        </div>
-                        <div class="ops-card true-promise">
-                            <div class="ops-card-header">
-                                <span class="ops-flag">🇮🇷</span>
-                                <h3>OPERATION TRUE PROMISE 4</h3>
-                            </div>
-                            <div class="ops-card-body">
-                                <div class="ops-stat"><span class="ops-stat-label">Type</span><span
-                                        class="ops-stat-value">Retaliatory</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Targets</span><span
-                                        class="ops-stat-value">Israel + 8 nations</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Waves</span><span
-                                        class="ops-stat-value">4 (3-4 on Mar 1)</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">U.S. Damage</span><span
-                                        class="ops-stat-value highlight-green">Minimal</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Iran KIA</span><span
-                                        class="ops-stat-value highlight-red">201</span></div>
-                                <div class="ops-stat"><span class="ops-stat-label">Iran WIA</span><span
-                                        class="ops-stat-value highlight-red">747</span></div>
-                            </div>
+                        <div class="collapsible-header-right">
+                            <button class="collapse-toggle" aria-label="Toggle section">
+                                <span class="chevron">▾</span>
+                                <span class="collapse-label">Collapse</span>
+                            </button>
                         </div>
                     </div>
+                    <div class="collapsible-body" id="ops-body">
+                        <div class="ops-cards">
+                            <div class="ops-card epic-fury">
+                                <div class="ops-card-header">
+                                    <span class="ops-flag">🇺🇸</span>
+                                    <h3>OPERATION EPIC FURY</h3>
+                                </div>
+                                <div class="ops-card-body">
+                                    <div class="ops-stat"><span class="ops-stat-label">Authority</span><span
+                                            class="ops-stat-value">CENTCOM</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">First Strike</span><span
+                                            class="ops-stat-value">01:15 EST</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Strikes (12hr)</span><span
+                                            class="ops-stat-value">~900</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Aircraft</span><span
+                                            class="ops-stat-value">120+ 5th/4th gen</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Personnel</span><span
+                                            class="ops-stat-value">~30,000</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">U.S. KIA</span><span
+                                            class="ops-stat-value highlight-green">0</span></div>
+                                </div>
+                            </div>
+                            <div class="ops-card roar-lion">
+                                <div class="ops-card-header">
+                                    <span class="ops-flag">🇮🇱</span>
+                                    <h3>OPERATION ROAR OF THE LION</h3>
+                                </div>
+                                <div class="ops-card-body">
+                                    <div class="ops-stat"><span class="ops-stat-label">Authority</span><span
+                                            class="ops-stat-value">IDF</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Designation</span><span
+                                            class="ops-stat-value">Sha'agat HaAri</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Targets Hit</span><span
+                                            class="ops-stat-value">~500</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Fighter Jets</span><span
+                                            class="ops-stat-value">~200</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Scale</span><span
+                                            class="ops-stat-value">Largest IAF op ever</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Israel KIA</span><span
+                                            class="ops-stat-value highlight-amber">1 (retaliation)</span></div>
+                                </div>
+                            </div>
+                            <div class="ops-card true-promise">
+                                <div class="ops-card-header">
+                                    <span class="ops-flag">🇮🇷</span>
+                                    <h3>OPERATION TRUE PROMISE 4</h3>
+                                </div>
+                                <div class="ops-card-body">
+                                    <div class="ops-stat"><span class="ops-stat-label">Type</span><span
+                                            class="ops-stat-value">Retaliatory</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Targets</span><span
+                                            class="ops-stat-value">Israel + 8 nations</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Waves</span><span
+                                            class="ops-stat-value">4 (3-4 on Mar 1)</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">U.S. Damage</span><span
+                                            class="ops-stat-value highlight-green">Minimal</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Iran KIA</span><span
+                                            class="ops-stat-value highlight-red">201</span></div>
+                                    <div class="ops-stat"><span class="ops-stat-label">Iran WIA</span><span
+                                            class="ops-stat-value highlight-red">747</span></div>
+                                </div>
+                            </div>
+                        </div>
 
-                    <!-- Strait of Hormuz -->
-                    <div class="hormuz-panel" id="panel-hormuz">
-                        <div class="hormuz-header">
-                            <h3>🚢 Strait of Hormuz Status</h3>
-                            <div class="hormuz-status-badge warning">DE FACTO DISRUPTED</div>
+                        <!-- Strait of Hormuz -->
+                        <div class="hormuz-panel" id="panel-hormuz">
+                            <div class="hormuz-header">
+                                <h3>🚢 Strait of Hormuz Status</h3>
+                                <div class="hormuz-status-badge warning">DE FACTO DISRUPTED</div>
+                            </div>
+                            <div class="hormuz-stats">
+                                <div class="hormuz-stat">
+                                    <span class="hormuz-stat-value">20-25%</span>
+                                    <span class="hormuz-stat-label">Global crude oil transit</span>
+                                </div>
+                                <div class="hormuz-stat">
+                                    <span class="hormuz-stat-value">20-40%</span>
+                                    <span class="hormuz-stat-label">Projected Brent spike</span>
+                                </div>
+                                <div class="hormuz-stat">
+                                    <span class="hormuz-stat-value" style="font-size: 1rem">NOT ISSUED</span>
+                                    <span class="hormuz-stat-label">Formal closure (gov't level)</span>
+                                </div>
+                            </div>
+                            <p class="hormuz-note">Strategic ambiguity — Iran maintains threat without formal act of war
+                                against all maritime traffic. Several shipping companies have suspended or rerouted.
+                                Traffic
+                                continues but reduced.</p>
                         </div>
-                        <div class="hormuz-stats">
-                            <div class="hormuz-stat">
-                                <span class="hormuz-stat-value">20-25%</span>
-                                <span class="hormuz-stat-label">Global crude oil transit</span>
-                            </div>
-                            <div class="hormuz-stat">
-                                <span class="hormuz-stat-value">20-40%</span>
-                                <span class="hormuz-stat-label">Projected Brent spike</span>
-                            </div>
-                            <div class="hormuz-stat">
-                                <span class="hormuz-stat-value" style="font-size: 1rem">NOT ISSUED</span>
-                                <span class="hormuz-stat-label">Formal closure (gov't level)</span>
-                            </div>
-                        </div>
-                        <p class="hormuz-note">Strategic ambiguity — Iran maintains threat without formal act of war
-                            against all maritime traffic. Several shipping companies have suspended or rerouted. Traffic
-                            continues but reduced.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIGINT INTERCEPT TICKER (Skippy Original) -->
+            <div class="collapsible-panel" id="panel-intercept">
+                <div class="collapsible-header" data-target="intercept-body">
+                    <div class="collapsible-header-left">
+                        <span class="collapsible-icon">📡</span>
+                        <h2 class="collapsible-title">SIGINT Intercept Feed</h2>
+                    </div>
+                    <div class="collapsible-header-right">
+                        <span class="updated-badge live-badge">● LIVE</span>
+                        <button class="collapse-toggle" aria-label="Toggle section">
+                            <span class="chevron">▾</span>
+                            <span class="collapse-label">Collapse</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="collapsible-body" id="intercept-body">
+                    <div class="intercept-feed" id="intercept-feed">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- STRAIT OF HORMUZ — STRATEGIC MAP (Full-Width Premium Visual) -->
+            <div class="collapsible-panel" id="panel-hormuz-map">
+                <div class="collapsible-header" data-target="hormuz-map-body">
+                    <div class="collapsible-header-left">
+                        <span class="collapsible-icon">🗺️</span>
+                        <h2 class="collapsible-title">Strait of Hormuz — Strategic Situation Map</h2>
+                    </div>
+                    <div class="collapsible-header-right">
+                        <span class="updated-badge live-badge">● LIVE TRACKING</span>
+                        <button class="collapse-toggle" aria-label="Toggle section">
+                            <span class="chevron">▾</span>
+                            <span class="collapse-label">Collapse</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="collapsible-body" id="hormuz-map-body">
+                    <div class="hormuz-map-wrapper" id="hormuz-map-wrapper">
+                        <div id="leaflet-hormuz-map" style="width:100%;height:480px;border-radius:8px;"></div>
                     </div>
                 </div>
             </div>
@@ -353,6 +522,13 @@
             <div class="section-header">
                 <h2>High-Value Target Status Board</h2>
                 <p class="section-subtitle">9 Tracked Targets — Source-Graded Assessments</p>
+            </div>
+            <!-- Category filter pills (IranMonitor-inspired) -->
+            <div class="filter-pills" id="hvt-filters">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill filter-dead" data-filter="dead">● Reported Dead</button>
+                <button class="filter-pill filter-targeted" data-filter="targeted">● Targeted</button>
+                <button class="filter-pill filter-believed-dead" data-filter="believed-dead">● Believed Dead</button>
             </div>
             <div class="hvt-grid" id="hvt-grid">
                 <!-- HVT cards will be injected by JS -->
@@ -426,6 +602,12 @@
                 <h2>⚠️ Intelligence Gaps & Collection Requirements</h2>
                 <p class="section-subtitle">10 tracked gaps prioritized P0 through P2</p>
             </div>
+            <div class="filter-pills" id="gap-filters">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill filter-p0" data-filter="p0">● P0 Critical</button>
+                <button class="filter-pill filter-p1" data-filter="p1">● P1 High</button>
+                <button class="filter-pill filter-p2" data-filter="p2">● P2 Standard</button>
+            </div>
             <div class="gaps-grid" id="gaps-grid">
                 <!-- injected by JS -->
             </div>
@@ -437,6 +619,11 @@
                 <h2>▸ Event Timeline</h2>
                 <p class="section-subtitle">Key events from pre-strike to ongoing operations</p>
             </div>
+            <div class="filter-pills" id="timeline-filters">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill filter-critical" data-filter="critical">● Critical</button>
+                <button class="filter-pill filter-major" data-filter="major">● Major</button>
+            </div>
             <div class="timeline" id="timeline">
                 <!-- injected by JS -->
             </div>
@@ -447,6 +634,14 @@
             <div class="section-header">
                 <h2>📡 OSINT Source Feeds & Deep Links</h2>
                 <p class="section-subtitle">Live monitoring dashboards, analyst feeds, and official channels</p>
+            </div>
+            <div class="filter-pills" id="source-filters">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill filter-dashboard" data-filter="dashboard">● Dashboards</button>
+                <button class="filter-pill filter-news" data-filter="news">● News</button>
+                <button class="filter-pill filter-analyst" data-filter="analyst">● Analysts</button>
+                <button class="filter-pill filter-official" data-filter="official">● Official</button>
+                <button class="filter-pill filter-social" data-filter="social">● Social</button>
             </div>
             <div class="sources-grid" id="sources-grid">
                 <!-- injected by JS -->
@@ -483,6 +678,7 @@
     </div>
 
     <script src="data.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="app.js"></script>
 </body>
 
