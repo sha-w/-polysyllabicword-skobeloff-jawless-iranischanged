@@ -1,0 +1,15 @@
+{
+    "name": "scalpel-dashboard",
+    "version": "2.0.0",
+    "description": "SCALPEL Intelligence Dashboard — Hexagonal Architecture with Live OSINT Feeds",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js"
+    },
+    "dependencies": {
+        "express": "^4.18.2",
+        "rss-parser": "^3.13.0",
+        "node-cron": "^3.0.3"
+    }
+}
